@@ -1,0 +1,198 @@
+{
+  "the sun shines brightly in the sky": {
+    "audio_file": "sentence_1.wav",
+    "duration": 2.78
+  },
+  "she sells seashells by the seashore": {
+    "audio_file": "sentence_10.wav",
+    "duration": 2.14
+  },
+  "the cat sat on the warm mat": {
+    "audio_file": "sentence_11.wav",
+    "duration": 2.83
+  },
+  "please bring the blue book": {
+    "audio_file": "sentence_12.wav",
+    "duration": 2.64
+  },
+  "the boy broke the glass": {
+    "audio_file": "sentence_13.wav",
+    "duration": 2.4
+  },
+  "this is a simple test sentence": {
+    "audio_file": "sentence_14.wav",
+    "duration": 2.35
+  },
+  "we went to the park yesterday": {
+    "audio_file": "sentence_15.wav",
+    "duration": 1.82
+  },
+  "the rain falls softly tonight": {
+    "audio_file": "sentence_16.wav",
+    "duration": 2.28
+  },
+  "turn off the lights now": {
+    "audio_file": "sentence_17.wav",
+    "duration": 2.35
+  },
+  "he likes to play football": {
+    "audio_file": "sentence_18.wav",
+    "duration": 2.04
+  },
+  "the doctor asked her to speak clearly": {
+    "audio_file": "sentence_19.wav",
+    "duration": 2.14
+  },
+  "the child reads the story aloud": {
+    "audio_file": "sentence_2.wav",
+    "duration": 2.76
+  },
+  "the teacher explained the lesson": {
+    "audio_file": "sentence_20.wav",
+    "duration": 1.7
+  },
+  "birds fly across the sky": {
+    "audio_file": "sentence_21.wav",
+    "duration": 2.35
+  },
+  "the phone rang suddenly": {
+    "audio_file": "sentence_22.wav",
+    "duration": 2.06
+  },
+  "the bus stopped near the school": {
+    "audio_file": "sentence_23.wav",
+    "duration": 1.85
+  },
+  "she drank a glass of water": {
+    "audio_file": "sentence_24.wav",
+    "duration": 2.14
+  },
+  "the baby smiled happily": {
+    "audio_file": "sentence_25.wav",
+    "duration": 1.97
+  },
+  "he opened the door slowly": {
+    "audio_file": "sentence_26.wav",
+    "duration": 1.87
+  },
+  "the bell rang loudly": {
+    "audio_file": "sentence_27.wav",
+    "duration": 1.78
+  },
+  "she cleaned the room carefully": {
+    "audio_file": "sentence_28.wav",
+    "duration": 1.75
+  },
+  "the dog chased the ball": {
+    "audio_file": "sentence_29.wav",
+    "duration": 1.82
+  },
+  "the train arrived late": {
+    "audio_file": "sentence_3.wav",
+    "duration": 2.38
+  },
+  "he wrote his name neatly": {
+    "audio_file": "sentence_30.wav",
+    "duration": 1.66
+  },
+  "the girl sang a song": {
+    "audio_file": "sentence_31.wav",
+    "duration": 1.56
+  },
+  "the boy kicked the ball": {
+    "audio_file": "sentence_32.wav",
+    "duration": 1.7
+  },
+  "the wind blew strongly": {
+    "audio_file": "sentence_33.wav",
+    "duration": 1.85
+  },
+  "she cooked dinner today": {
+    "audio_file": "sentence_34.wav",
+    "duration": 1.63
+  },
+  "the car moved quickly": {
+    "audio_file": "sentence_35.wav",
+    "duration": 1.99
+  },
+  "he spoke softly": {
+    "audio_file": "sentence_36.wav",
+    "duration": 1.82
+  },
+  "the book fell down": {
+    "audio_file": "sentence_37.wav",
+    "duration": 1.87
+  },
+  "she opened the window": {
+    "audio_file": "sentence_38.wav",
+    "duration": 1.8
+  },
+  "the clock ticks loudly": {
+    "audio_file": "sentence_39.wav",
+    "duration": 1.7
+  },
+  "he closed the gate": {
+    "audio_file": "sentence_4.wav",
+    "duration": 1.97
+  },
+  "the child laughed loudly": {
+    "audio_file": "sentence_40.wav",
+    "duration": 1.82
+  },
+  "she washed the dishes": {
+    "audio_file": "sentence_41.wav",
+    "duration": 1.78
+  },
+  "the dog barked loudly": {
+    "audio_file": "sentence_42.wav",
+    "duration": 1.99
+  },
+  "the leaves fell slowly": {
+    "audio_file": "sentence_43.wav",
+    "duration": 2.35
+  },
+  "he tied his shoes": {
+    "audio_file": "sentence_44.wav",
+    "duration": 1.87
+  },
+  "she picked the flowers": {
+    "audio_file": "sentence_45.wav",
+    "duration": 2.11
+  },
+  "the boy ran fast": {
+    "audio_file": "sentence_46.wav",
+    "duration": 2.02
+  },
+  "the girl smiled brightly": {
+    "audio_file": "sentence_47.wav",
+    "duration": 1.87
+  },
+  "the phone vibrated silently": {
+    "audio_file": "sentence_48.wav",
+    "duration": 1.7
+  },
+  "the bell echoed loudly": {
+    "audio_file": "sentence_49.wav",
+    "duration": 1.7
+  },
+  "the teacher smiled gently": {
+    "audio_file": "sentence_5.wav",
+    "duration": 2.11
+  },
+  "the baby cried softly": {
+    "audio_file": "sentence_6.wav",
+    "duration": 2.62
+  },
+  "he answered the question": {
+    "audio_file": "sentence_7.wav",
+    "duration": 2.28
+  },
+  "she read the message": {
+    "audio_file": "sentence_8.wav",
+    "duration": 2.52
+  },
+  "the lights turned off": {
+    "audio_file": "sentence_9.wav",
+    "duration": 1.97
+  }
+}

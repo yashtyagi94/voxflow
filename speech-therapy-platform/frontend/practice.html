@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Practice | VoxFlow</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+html { font-size: 18px; }
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0f172a;
+  font-family: "Segoe UI", sans-serif;
+  overflow-x: hidden;
+  position: relative;
+  color: #f1f5f9;
+}
+
+
+body{
+  min-height:100vh;
+  background: linear-gradient(135deg, #93c5fd, #c7d2fe, #e0f2fe);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:40px 0;
+  overflow-x:hidden;
+}
+
+.app-header {
+  width: 100%;
+  max-width: 1100px;
+  margin-bottom: 30px;
+  padding: 16px 24px;
+  background: linear-gradient(135deg,#2563eb,#3b82f6);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: white;
+  box-shadow: 0 20px 40px rgba(37,99,235,0.35);
+}
+
+.header-left {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  cursor:pointer;
+}
+
+.logo {
+  width:38px;
+  height:38px;
+  border-radius:12px;
+  background:rgba(255,255,255,0.2);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:800;
+}
+
+.brand { font-size:20px; font-weight:700; }
+
+.dashboard-btn {
+  background:#020617;
+  color:white;
+  padding:10px 22px;
+  border-radius:999px;
+  border:none;
+  cursor:pointer;
+  font-weight:600;
+}
+
+.app-wrapper{
+  width:100%;
+  max-width:900px;
+  background:white;
+  padding:60px;
+  border-radius:28px;
+  box-shadow:0 30px 80px rgba(0,0,0,0.1);
+  text-align:center;
+}
+
+h1{
+  font-size: 32px;
+  font-weight: 700;
+  background: linear-gradient(90deg, #2563eb, #6366f1);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+
+.subtitle{
+  margin-top:8px;
+  color:#64748b;
+}
+
+.assessment-card{
+  margin-top:40px;
+}
+
+.sentence-box{
+  background:#f8fafc;
+  padding:28px;
+  border-radius:20px;
+}
+
+.sentence-count{
+  font-size:0.85rem;
+  opacity:0.6;
+}
+
+.sentence-box h3{
+  margin-top:12px;
+  color:#1e293b;
+  font-size:1.2rem;
+}
+
+.sentence-nav{
+  display:flex;
+  justify-content:center;
+  gap:24px;
+  margin:20px 0;
+}
+
+.nav-arrow{
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  background:#ffffff;
+  color:#2563eb;
+  font-size:22px;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  box-shadow:0 8px 20px rgba(0,0,0,0.1);
+}
+
+.record-actions{
+  margin-top:24px;
+  display:flex;
+  justify-content:center;
+  gap:15px;
+}
+
+.record-btn{
+  padding:12px 26px;
+  border:none;
+  border-radius:999px;
+  font-weight:600;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.start{ background:#2563eb; color:white; }
+.stop{ background:#dc2626; color:white; }
+.retry{ background:#94a3b8; color:white; }
+
+.record-btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.record-status{
+  margin-top:20px;
+  font-size:14px;
+  color:#475569;
+}
+
+.btn-cta{
+  margin-top:30px;
+  padding:14px 36px;
+  border:none;
+  border-radius:999px;
+  font-weight:600;
+  background:linear-gradient(135deg,#2563eb,#6366f1);
+  color:white;
+  cursor:pointer;
+}
+
+.wave-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.25;
+}
+.wave-bg svg { width: 200%; height: 100%; animation: flow 18s linear infinite; }
+@keyframes flow { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.recording .wave-bg { opacity: 0.5; filter: drop-shadow(0 0 20px #60a5fa); }
+
+/* Mic Icon */
+.mic-icon { position: absolute; top: 60px; right: 60px; width: 70px; height: 70px; opacity: 0; z-index: 20; transition: 0.3s; }
+.recording .mic-icon { opacity: 1; animation: pulse 1.2s infinite; }
+@keyframes pulse { 0%{transform:scale(1);} 50%{transform:scale(1.15);} 100%{transform:scale(1);} }
+
+/* Main Card */
+.app-wrapper {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 900px;
+  background: #1e293b;
+  padding: 60px;
+  border-radius: 28px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+  text-align: center;
+  animation: fadeUp 0.9s ease both;
+}
+
+/* Headings */
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  background: linear-gradient(90deg,#60a5fa,#3b82f6);
+  background-clip: text;        /* standard */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 8px;
+}
+.subtitle { font-size: 1rem; color: #cbd5e1; margin-bottom: 30px; }
+
+/* Sentence Box */
+.sentence-box {
+  margin-top: 40px;
+  padding: 28px 24px;
+  background: #111827;
+  border-radius: 22px;
+  box-shadow: 0 15px 40px rgba(37,99,235,0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.sentence-box:hover { transform: translateY(-5px); box-shadow: 0 25px 60px rgba(37,99,235,0.35); }
+.sentence-box h3 { font-size: 1.25rem; font-weight: 600; color: #f1f5f9; margin-bottom:8px; }
+.sentence-count { font-size: 0.9rem; color: #94a3b8; }
+
+/* Record Buttons */
+.record-actions {
+  margin-top: 30px; display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;
+}
+.record-btn {
+  padding: 14px 28px; border-radius: 999px; border: none; font-weight: 600; cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.record-btn.start { background: linear-gradient(135deg,#2563eb,#60a5fa); color: white; }
+.record-btn.stop { background: linear-gradient(135deg,#dc2626,#ef4444); color: white; }
+.record-btn.retry { background: #64748b; color: white; }
+.record-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 45px rgba(96,165,250,0.4); }
+
+/* Navigation Buttons */
+.nav-btn { background: #2563eb; color: white; padding: 10px 22px; margin-top: 20px; border:none; border-radius:999px; cursor:pointer; font-weight:600; transition:0.3s; }
+.nav-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(96,165,250,0.3); }
+
+/* Status */
+.status { margin-top: 20px; font-size: 0.95rem; opacity: 0.85; font-weight: 500; }
+
+/* Recommend Button */
+.recommend-btn {
+  margin-top: 30px;
+  padding: 16px 40px;
+  border: none;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: linear-gradient(135deg, #2563eb,#60a5fa);
+  color: white;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.recommend-btn:hover { transform: translateY(-4px); box-shadow: 0 18px 50px rgba(96,165,250,0.35); }
+
+@media(max-width:900px){
+  .app-wrapper{ padding: 40px 24px; }
+  h1{ font-size:1.8rem; }
+  .sentence-box h3{ font-size:1.1rem; }
+  .mic-icon{ top:40px; right:20px; width:60px; height:60px; }
+}
+
+</style>
+</head>
+
+<body>
+<!-- HEADER -->
+<div class="app-header">
+  <div class="header-left" onclick="goHome()">
+    <div class="logo">V</div>
+    <span class="brand">VoxFlow</span>
+  </div>
+  <button class="dashboard-btn" onclick="goDashboard()">Dashboard</button>
+</div>
+
+<!-- MAIN -->
+<!-- Waves -->
+<div class="wave-bg">
+<svg viewBox="0 0 1440 320">
+  <path fill="none" stroke="#60a5fa" stroke-width="3" d="M0,160 C200,80 400,240 600,160 C800,80 1000,240 1200,160 C1400,80 1600,240 1800,160" />
+  <path fill="none" stroke="#93c5fd" stroke-width="3" d="M0,200 C200,120 400,280 600,200 C800,120 1000,280 1200,200 C1400,120 1600,280 1800,200" />
+</svg>
+</div>
+
+<!-- Mic Icon -->
+<svg class="mic-icon" viewBox="0 0 24 24" fill="#60a5fa">
+  <path d="M12 15a3 3 0 003-3V6a3 3 0 10-6 0v6a3 3 0 003 3z"/>
+  <path d="M19 11a7 7 0 01-14 0H3a9 9 0 0018 0h-2z"/>
+  <line x1="12" y1="19" x2="12" y2="23" stroke="#60a5fa" stroke-width="2"/>
+</svg>
+<div class="app-wrapper">
+  <h1>Practice Session</h1>
+  <p class="subtitle">Read the sentence clearly and record your voice.</p>
+
+<<<<<<< HEAD
+  <div class="assessment-card">
+
+    <div class="sentence-box">
+      <span class="sentence-count" id="count"></span>
+      <h3 id="sentence"></h3>
+    </div>
+
+    <div class="sentence-nav">
+      <div class="nav-arrow" onclick="prevSentence()">‹</div>
+      <div class="nav-arrow" onclick="nextSentence()">›</div>
+    </div>
+
+    <div class="record-actions">
+      <button class="record-btn start" onclick="startRec()">Start</button>
+      <button class="record-btn stop" onclick="stopRec()">Stop</button>
+      <button class="record-btn retry" onclick="retryRec()">Retry</button>
+    </div>
+
+    <div class="record-status" id="status">
+      Press Start to begin recording
+    </div>
+
+    <button class="btn-cta" onclick="goToRecommendations()">
+      Get Recommendations →
+    </button>
+
+  </div>
+</div>
+
+<script>
+
+let sentences = [
+  "Practice speaking clearly.",
+  "Speak slowly and articulate each word.",
+  "Focus on vowel pronunciation.",
+  "Maintain a steady speaking pace.",
+  "Repeat difficult sounds confidently."
+];
+
+let index = 0;
+let mediaRecorder = null;
+let audioChunks = [];
+
+
+document.addEventListener("DOMContentLoaded", updateSentence);
+
+
+function updateSentence() {
+  document.getElementById("sentence").innerText = `"${sentences[index]}"`;
+  document.getElementById("count").innerText =
+    `Sentence ${index + 1} of ${sentences.length}`;
+  document.getElementById("status").innerText =
+    "Press Start to begin recording";
+}
+
+function nextSentence() {
+  if (index < sentences.length - 1) {
+    index++;
+    updateSentence();
+  }
+}
+
+function prevSentence() {
+  if (index > 0) {
+    index--;
+    updateSentence();
+  }
+}
+
+
+async function startRec() {
+  try {
+    audioChunks = [];
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    mediaRecorder = new MediaRecorder(stream);
+
+    mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+    mediaRecorder.start();
+
+    document.getElementById("status").innerText = "Recording...";
+  } catch (error) {
+    document.getElementById("status").innerText =
+      "Microphone permission denied.";
+  }
+}
+
+function stopRec() {
+  if (!mediaRecorder || mediaRecorder.state !== "recording") return;
+
+  mediaRecorder.stop();
+
+  mediaRecorder.onstop = async () => {
+    document.getElementById("status").innerText = "Analyzing...";
+
+    const audioBlob = new Blob(audioChunks, { type: "audio/webm" });
+    const formData = new FormData();
+
+    // Required by backend
+    formData.append(
+      "user_id",
+      localStorage.getItem("user_id") || "demo_user"
+    );
+    formData.append("sentence", sentences[index]);
+    formData.append("audio", audioBlob);
+
+    try {
+      const response = await fetch(
+        "http://127.0.0.1:8000/assessment/upload",
+        {
+          method: "POST",
+          body: formData
+        }
+      );
+
+      const data = await response.json();
+
+      document.getElementById("status").innerText =
+        data.feedback || "Analysis complete.";
+
+      // Save for recommendations & dashboard
+      localStorage.setItem(
+        "latest_practice_result",
+        JSON.stringify(data)
+      );
+
+    } catch (err) {
+      console.error(err);
+      document.getElementById("status").innerText =
+        "Error analyzing speech.";
+    }
+  };
+}
+
+function retryRec() {
+  document.getElementById("status").innerText = "Retry recording...";
+}
+
+
+function goToRecommendations() {
+  window.location.href = "recommendations.html";
+}
+
+function goDashboard() {
+  window.location.href = "dashboard.html";
+}
+
+function goHome() {
+  window.location.href = "index.html";
+}
+</script>
+
+
+</body>
+</html> 

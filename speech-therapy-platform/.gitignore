@@ -1,0 +1,14 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Generated phoneme & scoring outputs
+phoneme_embeddings.json
+phoneme_scores.json
+word_scores.json
+feedback.json
+reference_phoneme_embeddings.json
+phoneme_alignment.json
+
+# Week 1 generated phoneme files
+ai/week1_phoneme_data/phonemes/

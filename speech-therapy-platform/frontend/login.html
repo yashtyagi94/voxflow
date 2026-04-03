@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<title>Login | VoxFlow</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body class="auth-body">
+
+<div class="auth-wrapper">
+
+<div class="intro-panel">
+    <h2>Improve Your Speech With <span>AI</span></h2>
+    <p class="intro-sub">Real-time pronunciation feedback powered by speech analysis</p>
+
+
+<div class="features">
+    <div class="feature">🎯 Detect pronunciation mistakes</div>
+    <div class="feature">📊 Track speaking improvement</div>
+    <div class="feature">🧠 Personalized practice words</div>
+</div>
+
+<div class="mic-pulse"></div>
+
+
+</div>
+
+<div class="right-auth">
+
+
+<div class="auth-brand">
+    <div class="voice-visualizer">
+        <div class="wave">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+        </div>
+    </div>
+
+    <div class="brand-text">
+        <h1>VoxFlow</h1>
+        <p id="aiStatus">Initializing speech engine...</p>
+        <div class="speech-tip" id="speechTip">Tip: Pronounce vowels longer</div>
+    </div>
+</div>
+
+<div class="auth-form">
+  <h2>Welcome Back</h2>
+
+  <form id="loginForm">
+    <input id="email" type="email" placeholder="Email address" required />
+    <input id="password" type="password" placeholder="Password" required />
+    <button type="submit" class="btn-primary">Login</button>
+  </form>
+
+  <p class="footer-text">
+    Don’t have an account?
+    <a href="register.html">Register</a>
+  </p>
+</div>
+
+
+</div>
+</div>
+
+<script>
+const API="http://127.0.0.1:8000";
+
+document.getElementById("loginForm").addEventListener("submit",async e=>{
+e.preventDefault();
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
+
+try{
+const res=await fetch(`${API}/auth/login`,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({email,password})
+});
+const data=await res.json();
+if(!res.ok){alert(data.detail||"Invalid credentials");return;}
+localStorage.setItem("is_logged_in","true");
+localStorage.setItem("user_id",data.user_id||data.id);
+window.location.href="index.html";
+}catch{alert("Backend not reachable");}
+});
+
+/* status animation */
+const status=["Listening for pronunciation...","Detecting phonemes...","Analyzing clarity...","Preparing feedback...","Ready to train you"];
+let i=0;
+setInterval(()=>{
+aiStatus.style.opacity=0;
+setTimeout(()=>{aiStatus.textContent=status[i++%status.length];aiStatus.style.opacity=1;},300);
+},2600);
+
+/* tips */
+const tips=["Tip: Stress vowels slightly longer","Tip: Avoid rushing consonants","Tip: Open mouth wider","Tip: Pause between syllables","Tip: Compare recordings"];
+let t=0;
+setInterval(()=>{
+speechTip.style.opacity=0;
+setTimeout(()=>{speechTip.textContent=tips[t++%tips.length];speechTip.style.opacity=.9;},300);
+},5000);
+</script>
+</body>
+</html>

@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>Speech Assessment | VoxFlow</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+/* ---------- GLOBAL ---------- */
+
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+background:linear-gradient(120deg,#000428,#004e92);
+color:white;
+}
+
+/* ---------- NAVBAR ---------- */
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 40px;
+background:rgba(255,255,255,0.04);
+backdrop-filter:blur(10px);
+}
+
+.logo-text{
+font-size:22px;
+font-weight:600;
+}
+
+.btn-dark{
+background:#3a7bff;
+padding:10px 20px;
+border-radius:20px;
+text-decoration:none;
+color:white;
+}
+
+/* ---------- PAGE ---------- */
+
+.assessment-page{
+max-width:1100px;
+margin:auto;
+padding:60px 20px;
+}
+
+/* ---------- HEADER ---------- */
+
+.assessment-header{
+text-align:center;
+margin-bottom:40px;
+}
+
+.assessment-header h1{
+font-size:40px;
+margin-bottom:10px;
+}
+
+.section-sub{
+color:#cfd8ff;
+}
+
+/* ---------- GRID LAYOUT ---------- */
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1.5fr;
+gap:30px;
+margin-bottom:30px;
+}
+
+/* ---------- CARDS ---------- */
+
+.assessment-card{
+background:rgba(255,255,255,0.05);
+padding:25px;
+border-radius:16px;
+backdrop-filter:blur(10px);
+}
+
+/* ---------- SENTENCE CARD ---------- */
+
+.sentence-box{
+text-align:center;
+}
+
+.sentence-count{
+color:#8fa9ff;
+margin-bottom:10px;
+}
+
+.sentence-box h3{
+font-size:28px;
+line-height:1.5;
+}
+
+.sentence-nav{
+margin-top:20px;
+}
+
+.nav-arrow{
+cursor:pointer;
+margin:0 10px;
+font-size:22px;
+}
+
+/* ---------- RECORD CONTROLS ---------- */
+
+.record-box{
+text-align:center;
+margin-bottom:30px;
+}
+
+.record-actions{
+display:flex;
+justify-content:center;
+gap:15px;
+margin-bottom:15px;
+}
+
+.record-btn{
+border:none;
+padding:12px 20px;
+border-radius:25px;
+cursor:pointer;
+font-size:16px;
+}
+
+.start{background:#3a7bff;color:white;}
+.stop{background:#ff4d4d;color:white;}
+.retry{background:#999;color:white;}
+
+.record-status{
+color:#cfd8ff;
+}
+
+/* ---------- SUBMIT ---------- */
+
+.submit-box{
+text-align:center;
+margin-top:20px;
+}
+
+.btn-cta{
+background:#3a7bff;
+border:none;
+padding:16px 40px;
+border-radius:40px;
+font-size:18px;
+cursor:pointer;
+color:white;
+}
+
+/* ---------- TIPS ---------- */
+
+.tips ul{
+padding-left:18px;
+}
+
+.instructions ul{
+padding-left:18px;
+}
+
+</style>
+</head>
+
+
+<body>
+
+<nav class="navbar">
+<div class="logo-text">VoxFlow</div>
+<a class="btn-dark" href="dashboard.html">Dashboard</a>
+</nav>
+
+
+<section class="assessment-page">
+
+<div class="assessment-header">
+<h1>Speech Assessment</h1>
+<p class="section-sub">
+Read the sentence below and record your speech for AI analysis.
+</p>
+</div>
+
+
+<div class="grid">
+
+<div class="assessment-card instructions">
+<h4>How it works</h4>
+<ul>
+<li>Read the displayed sentence clearly</li>
+<li>Record your speech using the microphone</li>
+<li>Submit to receive pronunciation feedback</li>
+</ul>
+</div>
+
+<div class="assessment-card sentence-box">
+<p class="sentence-count" id="sentenceCount"></p>
+<h3 id="sentenceText"></h3>
+
+<div class="sentence-nav">
+<span class="nav-arrow" onclick="prevSentence()">←</span>
+<span class="nav-arrow" onclick="nextSentence()">→</span>
+</div>
+</div>
+
+</div>
+
+
+<div class="assessment-card record-box">
+
+<div class="record-actions">
+<button class="record-btn start" onclick="startRecording()">Start</button>
+<button class="record-btn stop" onclick="stopRecording()">Stop</button>
+<button class="record-btn retry" onclick="retryRecording()">Retry</button>
+</div>
+
+<p class="record-status" id="recordStatus">
+Recording status: Not started
+</p>
+
+</div>
+
+
+<div class="grid">
+
+<div class="assessment-card tips">
+<h4>Recording Tips</h4>
+<ul>
+<li>Speak naturally and clearly</li>
+<li>Avoid background noise</li>
+<li>Maintain steady pace</li>
+</ul>
+</div>
+
+<div class="submit-box">
+<button class="btn-cta" onclick="submitAssessment()">
+Submit for Analysis
+</button>
+</div>
+
+</div>
+
+
+</section>
+
+
+
+<script>
+
+/* ---------- CONFIG ---------- */
+
+const BACKEND_URL="http://127.0.0.1:8000";
+
+
+if(
+localStorage.getItem("is_logged_in")!=="true"||
+!localStorage.getItem("user_id")
+){
+alert("Please login first");
+window.location.href="login.html";
+}
+
+
+/* ---------- SENTENCES ---------- */
+
+const sentences=[
+"The quick brown fox jumps over the lazy dog.",
+"She sells seashells by the seashore.",
+"Practice makes perfect in every skill.",
+"Clear speech builds confidence.",
+"Consistency leads to improvement."
+];
+
+let currentIndex=0;
+
+
+/* ---------- RECORDING STATE ---------- */
+
+let mediaStream=null;
+let mediaRecorder=null;
+let audioChunks=[];
+
+
+/* ---------- INIT ---------- */
+
+window.addEventListener("DOMContentLoaded",()=>{
+updateSentence();
+updateStatus("Recording status: Not started");
+});
+
+
+/* ---------- UI ---------- */
+
+function updateSentence(){
+document.getElementById("sentenceText").innerText=sentences[currentIndex];
+document.getElementById("sentenceCount").innerText=
+`Sentence ${currentIndex+1} of ${sentences.length}`;
+}
+
+function updateStatus(text){
+document.getElementById("recordStatus").innerText=text;
+}
+
+
+/* ---------- NAV ---------- */
+
+function nextSentence(){
+if(currentIndex<sentences.length-1){
+currentIndex++;
+updateSentence();
+}
+}
+
+function prevSentence(){
+if(currentIndex>0){
+currentIndex--;
+updateSentence();
+}
+}
+
+
+/* ---------- RECORDING ---------- */
+
+async function startRecording(){
+
+try{
+
+audioChunks=[];
+
+mediaStream=await navigator.mediaDevices.getUserMedia({audio:true});
+
+mediaRecorder=new MediaRecorder(mediaStream,{mimeType:"audio/webm"});
+
+mediaRecorder.ondataavailable=e=>{
+if(e.data.size>0) audioChunks.push(e.data);
+};
+
+mediaRecorder.start();
+
+updateStatus("Recording...");
+
+}catch(err){
+
+console.error(err);
+alert("Microphone access failed");
+
+}
+
+}
+
+
+function stopRecording(){
+
+if(!mediaRecorder) return;
+
+mediaRecorder.stop();
+
+mediaRecorder.onstop=()=>{
+
+mediaStream.getTracks().forEach(t=>t.stop());
+mediaStream=null;
+
+updateStatus("Ready to submit ✓");
+
+};
+
+}
+
+
+function retryRecording(){
+
+audioChunks=[];
+updateStatus("Ready to record again");
+
+}
+
+
+/* ---------- SUBMIT ---------- */
+
+async function submitAssessment(){
+
+if(audioChunks.length===0){
+alert("Please record audio first");
+return;
+}
+
+updateStatus("Analyzing speech...");
+
+const audioBlob=new Blob(audioChunks,{type:"audio/webm"});
+
+const formData=new FormData();
+
+formData.append("user_id",localStorage.getItem("user_id"));
+formData.append("sentence",sentences[currentIndex]);
+formData.append("audio",audioBlob,"speech.webm");
+
+try{
+
+const res=await fetch(`${BACKEND_URL}/assessment/upload`,{
+method:"POST",
+body:formData
+});
+
+if(!res.ok){
+throw new Error("Backend error");
+}
+
+const data=await res.json();
+
+const scores=data.scores||{};
+
+localStorage.setItem("pronunciation",scores.pronunciation??0);
+localStorage.setItem("fluency",scores.fluency??0);
+localStorage.setItem("clarity",scores.clarity??0);
+localStorage.setItem("overall",scores.overall??0);
+localStorage.setItem("feedback",data.feedback??"");
+
+localStorage.setItem(
+"spoken_text",
+data.recognized_text??""
+);
+
+localStorage.setItem(
+"phonemes_present",
+JSON.stringify(data.phonemes_present||[])
+);
+
+localStorage.setItem(
+"phonemes_missing",
+JSON.stringify(data.phonemes_missing||[])
+);
+
+localStorage.setItem(
+"cumulative_phoneme_difficulty",
+JSON.stringify(data.cumulative_phoneme_difficulty||{})
+);
+
+window.location.href="results.html";
+
+}catch(err){
+
+console.error(err);
+alert("Error submitting assessment");
+
+}
+
+}
+
+</script>
+
+
+</body>
+</html>

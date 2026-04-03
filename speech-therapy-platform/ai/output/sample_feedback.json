@@ -1,0 +1,22 @@
+{
+  "sentence_score": 78,
+  "phoneme_scores": [
+    {
+      "phoneme": "TH",
+      "score": 52,
+      "status": "weak"
+    },
+    {
+      "phoneme": "R",
+      "score": 85,
+      "status": "good"
+    }
+  ],
+  "word_scores": [
+    {
+      "word": "therapy",
+      "score": 70
+    }
+  ],
+  "overall_feedback": "Focus on improving dental fricatives such as 'TH'."
+}

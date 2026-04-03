@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Results | VoxFlow</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ================= BASE ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding-top: 140px;
+  background: #0f172a; /* dark background */
+  color: #f1f5f9;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 92%;
+  padding: 14px 30px;
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  border-radius: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: bold;
+  color: #60a5fa; /* light blue title */
+  cursor: pointer;
+}
+
+.logo-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg,#2563eb,#60a5fa);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 8px 20px rgba(37,99,235,0.4);
+}
+
+.v-letter {
+  font-weight: 900;
+  font-size: 18px;
+  color: white;
+}
+
+.wave {
+  position: absolute;
+  bottom: 10px;
+  width: 22px;
+  height: 8px;
+  border-bottom: 2px solid rgba(255,255,255,0.9);
+  border-radius: 50%;
+}
+
+.btn-dark {
+  background: black;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+/* ================= HERO ================= */
+.results-hero {
+  padding: 180px 40px 120px;
+  text-align: center;
+  width: 92%;
+  max-width: 920px;
+  background: linear-gradient(135deg,#1e3a8a,#2563eb);
+  border-radius: 28px;
+  position: relative;
+  overflow: hidden;
+  z-index: 10;
+  color: white;
+  margin: auto;
+}
+
+.results-hero h1 {
+  font-size: 2.6rem;
+}
+
+.results-sub {
+  margin-top: 8px;
+  font-size: 1rem;
+  opacity: 0.85;
+}
+
+.score-ring.large {
+  margin: 40px auto 18px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: conic-gradient(#ffffff 78%, rgba(255,255,255,0.25) 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+}
+
+.score-ring span {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.score-note {
+  margin-top: 8px;
+  opacity: 0.85;
+}
+
+/* ================= RESULTS SECTION ================= */
+.results-section {
+  max-width: 920px;
+  width: 92%;
+  margin: 60px auto;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 30px;
+  margin-bottom: 60px;
+}
+
+.metric-card {
+  background: rgba(255,255,255,0.05);
+  padding: 28px;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.2);
+}
+
+.metric-card h4 {
+  margin-bottom: 12px;
+  color: #f1f5f9;
+}
+
+.mini-ring {
+  margin: 18px auto;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: conic-gradient(#2563eb calc(var(--val) * 1%), #1e293b 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+/* RESULTS CARDS */
+.results-card {
+  background: rgba(255,255,255,0.05);
+  padding: 32px;
+  border-radius: 26px;
+  margin-bottom: 40px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.2);
+}
+
+.results-card h3 {
+  margin-bottom: 16px;
+  color: #f1f5f9;
+}
+
+/* WORD FEEDBACK */
+.speech-bubble {
+  background: rgba(255,255,255,0.1);
+  padding: 20px;
+  border-radius: 20px;
+  text-align: center;
+}
+
+/* PHONEMES */
+.phoneme-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.phoneme-chip {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.present { background: #2563eb; color: white; }
+.missing { background: #dc2626; color: white; }
+.difficulty { background: #f59e0b; color: white; }
+
+/* ACTION BUTTONS */
+.results-actions {
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.btn-cta {
+  background: linear-gradient(135deg,#0f172a,#2563eb);
+  color: white;
+  padding: 14px 36px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.btn-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 45px rgba(37,99,235,0.45);
+}
+
+.btn-outline {
+  border: 2px solid #2563eb;
+  color: #2563eb;
+  padding: 14px 36px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.btn-outline:hover {
+  background: #2563eb;
+  color: white;
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo" onclick="goHome()">
+    <div class="logo-mark">
+      <span class="v-letter">V</span>
+      <span class="wave"></span>
+    </div>
+    VoxFlow
+  </div>
+  <a class="btn-dark" href="dashboard.html">Dashboard</a>
+</nav>
+
+<!-- HERO -->
+<section class="results-hero">
+  <div class="results-hero-content">
+    <h1>Speech Analysis Results</h1>
+    <p class="results-sub">Your overall speech performance score</p>
+    <div class="score-ring large"><span id="overallScore">0%</span></div>
+    <p class="score-note">Keep practicing to improve!</p>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<section class="results-section">
+
+  <!-- METRICS -->
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <h4>Pronunciation</h4>
+      <div class="mini-ring" id="pronunciationScore">0%</div>
+      <p>Word accuracy</p>
+    </div>
+    <div class="metric-card">
+      <h4>Fluency</h4>
+      <div class="mini-ring" id="fluencyScore">0%</div>
+      <p>Speech flow</p>
+    </div>
+    <div class="metric-card">
+      <h4>Clarity</h4>
+      <div class="mini-ring" id="clarityScore">0%</div>
+      <p>Phoneme precision</p>
+    </div>
+  </div>
+
+  <!-- WORD FEEDBACK -->
+  <div class="results-card">
+    <h3>Word-Level Feedback</h3>
+    <div class="speech-bubble" id="wordFeedback"></div>
+  </div>
+
+  <!-- PHONEMES -->
+  <div class="results-card">
+    <h3>Phoneme-Level Feedback</h3>
+    <h4>Phonemes Present</h4>
+    <div class="phoneme-list" id="phonemesPresent"></div>
+
+    <h4 style="margin-top:15px;">Phonemes Missing</h4>
+    <div class="phoneme-list" id="phonemesMissing"></div>
+
+    <h4 style="margin-top:15px;">Common Difficulty Phonemes</h4>
+    <div class="phoneme-list" id="phonemeDifficulty"></div>
+  </div>
+
+  <!-- ACTION BUTTONS -->
+  <div class="results-actions">
+    <a href="assessment.html" class="btn-cta">Try Another Sentence</a>
+    <a href="practice.html" class="btn-outline">Start Practice</a>
+  </div>
+</section>
+
+<!-- SCRIPT -->
+<script>
+function goHome() { window.location.href = "index.html"; }
+
+document.addEventListener("DOMContentLoaded", () => {
+  const pronunciation = Number(localStorage.getItem("pronunciation")) || 0;
+  const fluency = Number(localStorage.getItem("fluency")) || 0;
+  const clarity = Number(localStorage.getItem("clarity")) || 0;
+  const overall = Number(localStorage.getItem("overall")) || 0;
+  const feedback = localStorage.getItem("feedback") || "";
+  const spokenText = localStorage.getItem("spoken_text") || "";
+
+  const phonemesPresent = JSON.parse(localStorage.getItem("phonemes_present") || "[]");
+  const phonemesMissing = JSON.parse(localStorage.getItem("phonemes_missing") || "[]");
+  const phonemeDifficulty = JSON.parse(localStorage.getItem("cumulative_phoneme_difficulty") || "{}");
+
+  document.getElementById("overallScore").innerText = overall + "%";
+  document.getElementById("pronunciationScore").innerText = pronunciation + "%";
+  document.getElementById("fluencyScore").innerText = fluency + "%";
+  document.getElementById("clarityScore").innerText = clarity + "%";
+
+  document.getElementById("wordFeedback").innerText = feedback || "No feedback available.";
+
+  // Phonemes
+  const presentDiv = document.getElementById("phonemesPresent");
+  phonemesPresent.forEach(p => {
+    const chip = document.createElement("span");
+    chip.className = "phoneme-chip present";
+    chip.innerText = p;
+    presentDiv.appendChild(chip);
+  });
+
+  const missingDiv = document.getElementById("phonemesMissing");
+  if (phonemesMissing.length === 0) {
+    missingDiv.innerText = "None – great job pronouncing all phonemes!";
+  } else {
+    phonemesMissing.forEach(p => {
+      const chip = document.createElement("span");
+      chip.className = "phoneme-chip missing";
+      chip.innerText = p;
+      missingDiv.appendChild(chip);
+    });
+  }
+
+  const diffDiv = document.getElementById("phonemeDifficulty");
+  const keys = Object.keys(phonemeDifficulty);
+  if (keys.length === 0) {
+    diffDiv.innerText = "No recurring difficulties yet.";
+  } else {
+    keys.forEach(p => {
+      const chip = document.createElement("span");
+      chip.className = "phoneme-chip difficulty";
+      chip.innerText = `${p} (${phonemeDifficulty[p]})`;
+      diffDiv.appendChild(chip);
+    });
+  }
+});
+</script>
+</body>
+</html>

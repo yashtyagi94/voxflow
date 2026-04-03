@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Speech Analysis Results | VoxFlow</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI", sans-serif;
+}
+
+
+body{
+  min-height:100vh;
+  background: linear-gradient(135deg, #93c5fd, #c7d2fe, #e0f2fe);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:40px 0;
+}
+
+
+.app-header {
+  width:100%;
+  max-width:1100px;
+  margin-bottom:30px;
+  padding:16px 24px;
+  background: linear-gradient(135deg,#2563eb,#3b82f6);
+  border-radius:20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  color:white;
+  box-shadow:0 20px 40px rgba(37,99,235,0.35);
+}
+
+.header-left{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  cursor:pointer;
+}
+
+.logo{
+  width:38px;
+  height:38px;
+  border-radius:12px;
+  background:rgba(255,255,255,0.2);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:800;
+}
+
+.brand{
+  font-size:20px;
+  font-weight:700;
+}
+
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: #0f172a; /* dark background */
+  color: #f1f5f9;
+}
+
+
+body::before {
+  content: "💬 🎙️ 🎧 📖 📝 💬 🎙️ 🎧 📖 📝 💬 🎙️ 🎧 📖 📝";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  font-size: 80px;
+  color: rgba(255,255,255,0.08); /* light icons */
+  white-space: pre-wrap;
+  line-height: 10rem;
+  transform: rotate(-10deg);
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+
+.app-wrapper {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 920px;
+  background: rgba(15,23,42,0.85); /* dark transparent card */
+  backdrop-filter: blur(8px);
+  padding: 70px 60px;
+  border-radius: 32px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  text-align: center;
+  animation: fadeUp 0.8s ease;
+}
+
+/* Headings */
+h1 {
+  font-size: 38px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #60a5fa, #2563eb); /* blue gradient heading */
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  margin-top: 8px;
+  color: #cbd5e1; /* lighter subtitle text */
+  font-size: 15px;
+}
+
+.dashboard-btn{
+  background:#020617;
+  color:white;
+  padding:10px 22px;
+  border-radius:999px;
+  border:none;
+  cursor:pointer;
+  font-weight:600;
+}
+
+
+.app-wrapper{
+  width:100%;
+  max-width:920px;
+  background:white;
+  padding:70px 60px;
+  border-radius:32px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.15);
+  text-align:center;
+}
+
+h1{
+  font-size:38px;
+  font-weight:700;
+  background: linear-gradient(135deg,#1e40af,#2563eb);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+}
+
+.reco-list li {
+  background: rgba(37,99,235,0.1); /* subtle dark blue card */
+  color: #f1f5f9;
+  padding: 18px 22px;
+  border-radius: 16px;
+  margin-bottom: 18px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  transition: 0.3s;
+  font-weight: 500;
+}
+
+.reco-list li:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 40px rgba(37,99,235,0.45);
+}
+
+.subtitle{
+  margin-top:8px;
+  color:#1e3a8a;
+  font-size:15px;
+}
+
+.reco-list{
+  list-style:none;
+  margin-top:40px;
+}
+
+.reco-list li{
+  background:#f8fafc;
+  padding:18px 22px;
+  border-radius:16px;
+  margin-bottom:16px;
+  box-shadow:0 8px 25px rgba(0,0,0,0.1);
+  transition:.3s;
+  font-weight:500;
+}
+
+.reco-list li:hover{
+  transform:translateY(-5px);
+  box-shadow:0 15px 40px rgba(0,0,0,0.18);
+}
+
+
+.btn-row{
+  margin-top:40px;
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.primary {
+  background: linear-gradient(135deg, #2563eb,#60a5fa);
+  color: white;
+}
+
+.secondary {
+  background: #1e293b;
+  color: #60a5fa;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(96,165,250,0.4);
+}
+
+.btn{
+  padding:16px 36px;
+  border:none;
+  border-radius:999px;
+  cursor:pointer;
+  font-weight:600;
+  font-size:15px;
+  transition:.3s;
+}
+
+.primary{
+  background: linear-gradient(135deg,#1e40af,#2563eb);
+  color:white;
+}
+
+.secondary{
+  background:#dbeafe;
+  color:#1e40af;
+}
+
+.btn:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 30px rgba(0,0,0,0.25);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="app-header">
+  <div class="header-left" onclick="goHome()">
+    <div class="logo">V</div>
+    <span class="brand">VoxFlow</span>
+  </div>
+  <button class="dashboard-btn" onclick="goDashboard()">Dashboard</button>
+</div>
+
+<!-- MAIN -->
+<div class="app-wrapper">
+
+  <h1>Speech Analysis Results</h1>
+  <p class="subtitle">AI-powered feedback based on your recent session</p>
+
+  <ul class="reco-list" id="recoList">
+    <!-- Filled dynamically -->
+  </ul>
+
+  <div class="btn-row">
+    <button class="btn secondary" onclick="goBack()">Back to Practice</button>
+    <button class="btn primary" onclick="goResults()">View Detailed Results</button>
+  </div>
+
+</div>
+
+<script>
+
+window.onload = function () {
+  const list = document.getElementById("recoList");
+  if (!list) return;
+
+  list.innerHTML = "";
+
+  const rawData = localStorage.getItem("latest_practice_result");
+  if (!rawData) {
+    list.innerHTML = "<li>No practice data found.</li>";
+    return;
+  }
+
+  const data = JSON.parse(rawData);
+
+  const missing = data.phonemes_missing || [];
+  const present = data.phonemes_present || [];
+  const scores = data.scores || {};
+
+
+  if (missing.length > 0) {
+    addItem("⚠️ Pronunciation needs improvement. Focus on the sounds below.");
+  } else if (scores.overall < 80) {
+    addItem("🟡 Fair attempt. Improve clarity and consistency.");
+  } else {
+    addItem("✅ Good clarity and pronunciation.");
+  }
+
+
+  if (missing.length > 0) {
+    addItem(`<b>❌ Missing / weak phonemes:</b> ${missing.join(", ")}`);
+    missing.forEach(p =>
+      addItem(`🔁 Practice sound <b>${p}</b> slowly with repetition`)
+    );
+  } else {
+    addItem("🎉 No missing phonemes detected");
+  }
+
+  
+  if (present.length > 0) {
+    addItem(`<b>✔️ Correctly pronounced phonemes:</b> ${present.join(", ")}`);
+  }
+
+
+  if (scores.overall < 50) {
+    addItem("⏱ Speak slowly and articulate each sound clearly");
+  } else if (scores.overall < 80) {
+    addItem("🎯 Focus on smoother pacing and consistency");
+  } else if (!missing || missing.length === 0) {
+    addItem("🌟 Strong fluency — keep practicing regularly");
+  }
+
+
+  function addItem(content) {
+    list.innerHTML += `<li>${content}</li>`;
+  }
+};
+
+
+function goBack() {
+  window.location.href = "practice.html";
+}
+
+function goDashboard() {
+  window.location.href = "dashboard.html";
+}
+
+function goHome() {
+  window.location.href = "index.html";
+}
+</script>
+
+
+</body>
+</html>
